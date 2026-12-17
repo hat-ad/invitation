@@ -25,7 +25,7 @@ section,footer{position:relative;padding:60px max(22px,env(safe-area-inset-right
 .btn.alt{background:transparent;color:var(--cream);border-color:#e7bd78aa}
 .btn:active{transform:translateY(2px) scale(.96)}
 /* reveal on scroll */
-.js .rv{opacity:0;transform:perspective(800px) rotateX(26deg) translateY(54px);transform-origin:50% 100%;transition:opacity .9s var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--d,0s),transform .8s ease-out var(--d,0s)}
 .js .rv.flip{transform:perspective(800px) rotateY(-80deg) scale(.8);transform-origin:50% 50%}
 .js .rv.vis{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1!important}.js .rv{opacity:1!important;transform:none!important}#scroll{scroll-behavior:auto}}
@@ -44,7 +44,7 @@ section,footer{position:relative;padding:60px max(22px,env(safe-area-inset-right
 </svg>
 
 <style>
-#petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .hero{position:relative;height:max(100cqh,600px);overflow:hidden;padding:20px 24px 64px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .bg{position:absolute;left:0;right:0;top:0;aspect-ratio:720/1128;background:url(photo.jpg) 50% 0/cover;transform-origin:50% 0;will-change:transform;-webkit-mask-image:linear-gradient(#000 44%,transparent 94%);mask-image:linear-gradient(#000 44%,transparent 94%)}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#2b245500 0%,#2b245500 34%,#2b2455b8 54%,#3a2d6ad0 72%,#46327899 90%,#46327800 100%)}
@@ -63,7 +63,7 @@ h1 i{display:block;font:italic 400 1.3rem/1 'Cormorant Garamond',serif;color:#f6
 @keyframes nudge{50%{translate:0 6px}}
 .rise{opacity:0}
 body.in .rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
-@keyframes rise{from{opacity:0;transform:perspective(600px) rotateX(-38deg) translateY(26px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 </style>
 <canvas id="petals" aria-hidden="true"></canvas>
 <main id="scroll" tabindex="0" aria-label="Wedding invitation">
@@ -88,9 +88,9 @@ body.in .rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
   </style>
   <section class="msg">
     <h2 class="rv">With joy in our hearts</h2>
-    <p class="say rv" style="--d:.1s;margin-top:22px">Two families, two hearts and one beautiful beginning. Every step of our story has led us to this moment, and we could not be happier to begin this new chapter together.</p>
-    <p class="say rv" style="--d:.2s;margin-top:18px">As we say our vows, we would be honoured to have the people we love beside us, to bless us, to laugh and dance with us, and to turn these days into memories we will treasure for life.</p>
-    <p class="bless rv" style="--d:.3s;margin-top:22px">Your presence is the only gift we ask for</p>
+    <p class="say rv" style="--d:.1s;margin-top:22px">Two families, two hearts and one beautiful beginning. Every step of our story has led us here, and we are overjoyed to begin this new chapter together.</p>
+    <p class="say rv" style="--d:.2s;margin-top:18px">As we say our vows, we are delighted to have the people we love beside us, blessing us, laughing and dancing with us, and turning these days into memories we will treasure for life.</p>
+    <p class="bless rv" style="--d:.3s;margin-top:22px">Your presence is our greatest gift</p>
   </section>
 
   <style>
@@ -124,7 +124,7 @@ body.in .rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
   </section>
 
   <footer class="end">
-    <p class="bless rv" style="margin:0">We can't wait to celebrate with you</p>
+    <p class="bless rv" style="margin:0">We are excited to celebrate with you</p>
     <p class="names rv" style="--d:.15s;margin:6px 0 0;font-size:2.8rem;padding-bottom:calc(10px + env(safe-area-inset-bottom))">Pratima &amp; Saurav</p>
   </footer>
 </main>
@@ -162,7 +162,7 @@ body.in .rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
 #gate.done{display:none}
 </style>
 <div id="gate">
-  <p class="to">You are invited</p>
+  <p class="to">We invite you</p>
   <div class="env">
     <div class="inside"></div>
     <div class="letter">
@@ -214,7 +214,7 @@ INVITE.events.forEach((ev,i)=>{
   const add=(tag,t,cls)=>{const e=document.createElement(tag); e.textContent=t; if(cls)e.className=cls; c.append(e)};
   if(ev.main) add('p','The big day','tag');
   add('h3',ev.name); add('p',longDate(ev.date),'d');
-  add('p',[ev.time||'Time to follow',ev.venue].filter(Boolean).join(' · '),'v');
+  add('p',[ev.time||'Time coming soon',ev.venue].filter(Boolean).join(' · '),'v');
   const cal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Pratima weds Saurav: '+ev.name)+'&dates='+day(ev.date)+'/'+day(next(ev.date))+'&location='+encodeURIComponent(ev.venue||'');
   const b=document.createElement('div'); b.className='btns'; b.append(link('Get directions',ev.map),link('Add to calendar',cal,true)); c.append(b);
   $('cards').append(c);
@@ -228,7 +228,6 @@ function tick(){
   const t=Math.max(0,(Date.parse(INVITE.weddingStart)-Date.now())/1000|0);
   $('d').textContent=t/86400|0; $('h').textContent=t%86400/3600|0; $('m').textContent=t%3600/60|0;
   const sec=t%60; $('s').textContent=sec;
-  if(sec!==lastS && !still){ lastS=sec; const e=$('s'); e.style.animation='none'; void e.offsetWidth; e.style.animation='tick .5s ease-out'; }
 }
 tick(); setInterval(tick,1000);
 
@@ -258,7 +257,7 @@ function tilt(t){
   sy=$('scroll').scrollTop;
   if(t-last>1800){tx=Math.sin(t/2100)*.3;ty=Math.cos(t/2700)*.18}
   x+=(tx-x)*.07; y+=(ty-y)*.07;
-  $('bg').style.transform='translate3d('+(-x*20)+'px,'+(-y*16+sy*.3)+'px,0)';
+  $('bg').style.transform='translate3d('+(-x*20)+'px,'+(-y*16+sy*.15)+'px,0)';
   requestAnimationFrame(tilt);
 }
 if(!still) requestAnimationFrame(tilt);
@@ -277,8 +276,8 @@ if(!still) requestAnimationFrame(tilt);
       p.setXYZ(i,u*.34*w,(v-.5)*.8,u*u*.16*w+Math.sin(v*3)*.07);
     }
     g.computeVertexNormals();
-    const mats=[0xf2bcc4,0xf8dadd,0xfff0e0,0xcdbbe0].map(c=>new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide,transparent:true,opacity:.7}));
-    const petals=Array.from({length:innerWidth<600?18:26},(_,i)=>{
+    const mats=[0xf2bcc4,0xf8dadd,0xfff0e0,0xcdbbe0].map(c=>new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide,transparent:true,opacity:.5}));
+    const petals=Array.from({length:innerWidth<600?6:9},(_,i)=>{
       const m=new THREE.Mesh(g,mats[i%4]);
       m.position.set((Math.random()-.5)*16,(Math.random()-.5)*14,Math.random()*9-6);
       m.rotation.set(Math.random()*6,Math.random()*6,Math.random()*6);
@@ -286,12 +285,12 @@ if(!still) requestAnimationFrame(tilt);
       m.userData={v:.35+Math.random()*.55,s:Math.random()*6,bx:0,by:0};
       scene.add(m); return m;
     });
-    const N=innerWidth<600?70:110, pos=new Float32Array(N*3), spd=new Float32Array(N);
+    const N=innerWidth<600?22:34, pos=new Float32Array(N*3), spd=new Float32Array(N);
     for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*14;pos[i*3+1]=(Math.random()-.5)*13;pos[i*3+2]=Math.random()*9-5;spd[i]=.15+Math.random()*.4}
     const sg=new THREE.BufferGeometry(); sg.setAttribute('position',new THREE.BufferAttribute(pos,3));
     const cv=document.createElement('canvas'); cv.width=cv.height=64; const cx=cv.getContext('2d');
     const gr=cx.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,'rgba(255,238,205,1)'); gr.addColorStop(.35,'rgba(255,214,150,.5)'); gr.addColorStop(1,'rgba(255,200,140,0)'); cx.fillStyle=gr; cx.fillRect(0,0,64,64);
-    const sm=new THREE.PointsMaterial({size:.55,map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.85});
+    const sm=new THREE.PointsMaterial({size:.38,map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.85});
     scene.add(new THREE.Points(sg,sm));
     window.burst=()=>petals.slice(0,14).forEach(m=>{m.position.set((Math.random()-.5)*3,(Math.random()-.5)*2,1+Math.random()*3);m.userData.bx=(Math.random()-.5)*8;m.userData.by=2+Math.random()*4});
     $('hero').addEventListener('pointerdown',()=>{ if(!still) window.burst() });
@@ -307,7 +306,7 @@ if(!still) requestAnimationFrame(tilt);
         if(m.position.y<-8){m.position.y=8;m.position.x=(Math.random()-.5)*16}
       });
       for(let i=0;i<N;i++){ pos[i*3+1]+=spd[i]*dt; pos[i*3]+=Math.sin(t+i)*dt*.12; if(pos[i*3+1]>7) pos[i*3+1]=-7 }
-      sg.attributes.position.needsUpdate=true; sm.opacity=.7+Math.sin(t*2.2)*.2;
+      sg.attributes.position.needsUpdate=true; sm.opacity=.45+Math.sin(t*1.5)*.1;
       cam.position.x=x*1.4; cam.position.y=-y*1.1-sy*.004; cam.lookAt(0,0,0);
       ren.render(scene,cam);
       if(!still) requestAnimationFrame(draw);
