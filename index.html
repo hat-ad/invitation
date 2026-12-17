@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pratima weds Saurav</title>
+<title>Pratima weds Sourav</title>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* Dusk palette taken from the couple's illustration. Phone layout first; on larger screens it sits in a phone-sized frame. */
@@ -69,11 +69,11 @@ body.in .rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
 <main id="scroll" tabindex="0" aria-label="Wedding invitation">
 
   <section class="hero" id="hero">
-    <div class="bg" id="bg" role="img" aria-label="Pratima and Saurav"></div>
+    <div class="bg" id="bg" role="img" aria-label="Pratima and Sourav"></div>
     <div class="shade" aria-hidden="true"></div>
     <div class="hc">
       <p class="lead rise" style="--d:.1s">together with their families</p>
-      <h1 class="rise" style="--d:.2s"><span>Pratima</span><i>weds</i><span>Saurav</span></h1>
+      <h1 class="rise" style="--d:.2s"><span>Pratima</span><i>weds</i><span>Sourav</span></h1>
       <p class="det rise" style="--d:.4s">Tuesday &middot; 26 January 2027<br>Siddhi Vinayak Bhawan</p>
       <p class="pill rise" id="left" style="--d:.5s"></p>
     </div>
@@ -125,7 +125,7 @@ body.in .rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
 
   <footer class="end">
     <p class="bless rv" style="margin:0">We are excited to celebrate with you</p>
-    <p class="names rv" style="--d:.15s;margin:6px 0 0;font-size:2.8rem;padding-bottom:calc(10px + env(safe-area-inset-bottom))">Pratima &amp; Saurav</p>
+    <p class="names rv" style="--d:.15s;margin:6px 0 0;font-size:2.8rem;padding-bottom:calc(10px + env(safe-area-inset-bottom))">Pratima &amp; Sourav</p>
   </footer>
 </main>
 
@@ -167,7 +167,7 @@ body.in .rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
     <div class="inside"></div>
     <div class="letter">
       <p class="say">With the blessings of<br>our families, we joyfully<br>invite you to the wedding of</p>
-      <h2>Pratima <em>&amp;</em> Saurav</h2>
+      <h2>Pratima <em>&amp;</em> Sourav</h2>
       <p class="say">Tuesday, 26 January 2027<br>Siddhi Vinayak Bhawan</p>
       <p class="bless">Your presence is our blessing</p>
     </div>
@@ -215,7 +215,7 @@ INVITE.events.forEach((ev,i)=>{
   if(ev.main) add('p','The big day','tag');
   add('h3',ev.name); add('p',longDate(ev.date),'d');
   add('p',[ev.time||'Time coming soon',ev.venue].filter(Boolean).join(' · '),'v');
-  const cal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Pratima weds Saurav: '+ev.name)+'&dates='+day(ev.date)+'/'+day(next(ev.date))+'&location='+encodeURIComponent(ev.venue||'');
+  const cal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Pratima weds Sourav: '+ev.name)+'&dates='+day(ev.date)+'/'+day(next(ev.date))+'&location='+encodeURIComponent(ev.venue||'');
   const b=document.createElement('div'); b.className='btns'; b.append(link('Get directions',ev.map),link('Add to calendar',cal,true)); c.append(b);
   $('cards').append(c);
 });
